@@ -2,327 +2,202 @@
 
 [![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
 [![Deployed on Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-orange?logo=cloudflare)](https://agentic-portal.pages.dev)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-A production-ready bilingual (English + Simplified Chinese) documentation portal for 6 open protocols using **Astro 6** and **Starlight 0.38**.
+A bilingual (English 🇬🇧 + Chinese 🇨🇳) documentation portal for 6 open protocols, built with **Astro 6** and **Starlight**.
 
-**Live:** https://agentic-portal.pages.dev
-**Custom Domain:** https://agentic-web.one (ready to configure)
+**Live Portal:** https://agentic-portal.pages.dev
+**Custom Domain:** https://agentic-web.one *(ready to configure)*
 
-## 🎯 Overview
+## 🎯 What This Is
 
-This portal aggregates comprehensive documentation for 6 open protocols and standards:
+A centralized knowledge hub for open protocol specifications and documentation:
 
-- **Standards**: ERC-8004 (Trustless Agents), ERC-8183 (Agentic Commerce)
-- **A2A**: Agent2Agent Protocol — inter-agent communication
-- **A2UI**: Agent-to-UI Protocol — agent-UI interaction patterns
-- **AP2**: Agent Payments Protocol — secure payment infrastructure
-- **UCP**: Universal Commerce Protocol — commerce capabilities
-- **x402**: HTTP Payment Protocol — micropayment integration
+| Protocol | Purpose |
+|----------|---------|
+| **ERC-8004** | Trustless Agents — discovering & interacting with AI agents |
+| **ERC-8183** | Agentic Commerce — commerce enabled by autonomous agents |
+| **A2A** | Agent2Agent — inter-agent communication & coordination |
+| **A2UI** | Agent-to-UI — agent interfaces for user applications |
+| **AP2** | Agent Payments — secure payment infrastructure for agents |
+| **UCP** | Universal Commerce — unified commerce platform capabilities |
+| **x402** | HTTP Payments — micropayment & payment integration |
 
-**Features:**
-- 290 pages across 2 languages (EN + ZH)
-- Built-in full-text search (Pagefind)
-- Automatic dark/light theme switching
-- Mobile-responsive design
-- SEO optimized
-- Cloudflare Pages deployment ready
+## ✨ Key Features
 
-## ⚡ Quick Start
+- 📄 **290 pages** across all 6 protocols + standards
+- 🌍 **Fully bilingual** — English & Simplified Chinese with language switcher
+- 🔍 **Full-text search** — Pagefind integration on every page
+- 📱 **Responsive design** — Desktop, tablet, mobile optimized
+- 🌓 **Dark/Light modes** — Built-in theme switching
+- ⚡ **Fast** — Static HTML generated at build time
+- 🚀 **Deployed** — Live on Cloudflare Pages
+- 🔄 **Auto-synced** — Documentation pulled from source repositories
 
-### Prerequisites
-- Node.js 18+ with npm
-
-### Setup
+## 🚀 Get Started in 2 Minutes
 
 ```bash
-# Install dependencies
+# 1. Install dependencies
 npm install
 
-# Start development server
+# 2. Start development server
 npm run dev
+
+# Portal opens at http://localhost:3000
 ```
 
-Visit `http://localhost:3000` to see the portal in action.
+## 📖 Documentation
 
-## 📦 Available Commands
+- **[Full Setup Guide](./DEPLOYMENT.md)** — Deployment, custom domains, troubleshooting
+- **[Developer Guide](#development)** — Building, syncing docs, customization
 
-| Command | Purpose |
-|---------|---------|
-| `npm run dev` | Start dev server with auto-sync (localhost:3000) |
-| `npm run sync` | Sync documentation files from source repos |
-| `npm run build` | Production build (runs sync first) |
-| `npm run preview` | Preview production build locally |
-| `npm run deploy` | Deploy to Cloudflare Pages |
+## 🛠️ Commands
 
-## 🏗️ Project Structure
+```bash
+npm run dev      # Start local dev server with hot-reload
+npm run sync     # Sync docs from source repositories
+npm run build    # Production build
+npm run preview  # Preview production build locally
+npm run deploy   # Deploy to Cloudflare Pages
+```
 
+## 📚 Development
+
+### Project Structure
 ```
 portal/
-├── src/
-│   ├── content/
-│   │   └── docs/
-│   │       ├── index.mdx               # Landing page
-│   │       ├── standards/              # ERC-8004, ERC-8183
-│   │       ├── a2a/                    # A2A protocol docs
-│   │       ├── a2ui/                   # A2UI protocol docs
-│   │       ├── ap2/                    # AP2 protocol docs
-│   │       ├── ucp/                    # UCP protocol docs
-│   │       ├── x402/                   # x402 protocol docs
-│   │       └── zh/                     # Chinese translations
-│   │           ├── standards/
-│   │           ├── a2a/
-│   │           └── ... (mirror structure)
-│   └── assets/                         # Static assets
-│
-├── public/
-│   └── assets/                         # Synced documentation assets
-│       ├── a2a/
-│       ├── a2ui/
-│       ├── ap2/
-│       └── ...
-│
-├── scripts/
-│   └── sync-docs.js                   # Documentation sync automation
-│
-├── astro.config.mjs                   # Astro + Starlight config
-├── package.json
-└── DEPLOYMENT.md                      # Deployment guide
+├── src/content/docs/        # Documentation (synced)
+│   ├── standards/           # ERC-8004, ERC-8183
+│   ├── a2a/ a2ui/ ap2/     # Protocol documentation
+│   ├── ucp/ x402/          # More protocols
+│   └── zh/                  # Chinese translations
+├── scripts/sync-docs.js     # Auto-sync from source repos
+├── astro.config.mjs         # Framework config
+└── public/assets/           # Images & media (synced)
 ```
 
-## 📚 Documentation Sync
+### How Documentation Sync Works
 
-The portal uses an automated sync script to aggregate documentation from source repositories:
+The portal automatically syncs documentation from 6 source repositories:
 
-### How It Works
+```
+Source Repos                Portal
+├─ ERC-8004.md      ──────→ standards/ERC-8004.md
+├─ a2a-docs/        ──────→ a2a/getting-started/, a2a/concepts/, ...
+├─ a2ui-docs/       ──────→ a2ui/...
+├─ ap2-docs/        ──────→ ap2/...
+├─ ucp-docs/        ──────→ ucp/...
+└─ x402-docs/       ──────→ x402/...
 
-1. **Source Repositories** (from parent directory):
-   - `ERC-8004.md` / `ERC-8004-zh.md`
-   - `a2a-docs/` (100+ files)
-   - `a2ui-docs/` (90+ files)
-   - `ap2-docs/` (50+ files)
-   - `ucp-docs/` (70+ files)
-   - `x402-docs/` + `x402-docs-zh/` (18 files)
-
-2. **Processing Pipeline**:
-   - Bilingual file pairing (`foo.md` + `foo.zh.md`)
-   - Automatic title extraction (H1 → frontmatter)
-   - Asset path rewriting (`assets/` → `/assets/<section>/`)
-   - Directory numeric prefix stripping (`1-intro` → `intro`)
-   - YAML frontmatter auto-generation with safe quoting
-
-3. **Output Structure**:
-   ```
-   src/content/docs/
-   ├── standards/
-   │   ├── ERC-8004.md
-   │   └── ERC-8183.md
-   ├── a2a/
-   │   ├── getting-started/
-   │   ├── concepts/
-   │   └── reference/
-   └── zh/
-       ├── standards/
-       ├── a2a/
-       └── ... (mirrored)
-   ```
-
-### Running Sync
-
-```bash
-# Sync all documentation
-npm run sync
-
-# Sync happens automatically on:
-npm run dev    # before starting dev server
-npm run build  # before building for production
+Chinese versions:
+├─ ERC-8004-zh.md   ──────→ zh/standards/ERC-8004.md
+├─ a2a-docs/*zh.md  ──────→ zh/a2a/...
+└─ ...
 ```
 
-## 🌐 Bilingual Support
+**Features:**
+- ✅ Auto-paired bilingual files (`foo.md` + `foo.zh.md`)
+- ✅ Smart title extraction (H1 headings → page titles)
+- ✅ Asset path rewriting (`assets/` → `/assets/section/`)
+- ✅ Directory prefix stripping (`1-intro` → `intro`)
+- ✅ Safe YAML frontmatter generation
 
-The portal uses **Starlight’s built-in i18n**:
+Run sync with:
+```bash
+npm run sync  # Manual sync
+npm run dev   # Auto-syncs before dev server
+npm run build # Auto-syncs before production build
+```
 
-- **English**: `/` (root locale)
-- **Chinese**: `/zh/` (zh-CN locale)
-- **Language Selector**: Top-right corner, auto-updated in nav
+### Bilingual Support
 
-### Adding Translations
+- **English:** `/` (root)
+- **Chinese:** `/zh/` (language switcher in top-right)
+- **Adding translations:** Create `foo.zh.md` alongside `foo.md`
 
-1. Create sibling files: `foo.md` + `foo.zh.md`
-2. Run `npm run sync` to place files in correct locale directories
-3. Starlight automatically handles routing and language switching
+### Making Changes
 
-## 🚀 Deployment
+1. **Update source docs** (parent directory):
+   ```bash
+   # Edit ERC-8004.md, a2a-docs/*, etc.
+   ```
 
-### Cloudflare Pages
+2. **Sync to portal**:
+   ```bash
+   npm run sync
+   ```
 
-The portal is deployed to Cloudflare Pages with automatic file size optimization (skips >20 MiB media).
+3. **Test locally**:
+   ```bash
+   npm run dev
+   # Visit http://localhost:3000
+   ```
 
-#### First Deploy
+4. **Deploy**:
+   ```bash
+   npm run build
+   npm run deploy
+   ```
+
+## 🚢 Deployment
+
+Portal is deployed on **Cloudflare Pages**:
+
+- **Current:** https://agentic-portal.pages.dev
+- **Custom domain:** https://agentic-web.one *(configure in Cloudflare dashboard)*
+
+### Deploy Steps
 
 ```bash
-# Create project (one-time)
-wrangler pages project create agentic-portal --production-branch=main
-
-# Deploy
+# Build & deploy in one command
 npm run deploy
-```
 
-#### Subsequent Deploys
-
-```bash
+# Or manually:
 npm run build
-npm run deploy
-
-# OR use the shorthand
-npm run deploy
+wrangler pages deploy ./dist --project-name=agentic-portal --commit-dirty=true
 ```
 
-#### Custom Domain Setup
+For detailed deployment instructions, see [DEPLOYMENT.md](./DEPLOYMENT.md).
 
-1. Dashboard: https://dash.cloudflare.com
-2. Pages → agentic-portal → Settings → Custom Domains
-3. Add custom domain: `agentic-web.one`
-4. Confirm DNS records
+## 📊 Stats
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed setup guide.
-
-## 🎨 Customization
-
-### Portal Logo & Title
-
-Edit `astro.config.mjs`:
-```javascript
-starlight({
-  title: ‘Open Protocols Portal’,
-  description: ‘Your custom description’,
-  // Add logo when ready:
-  // logo: { light: ‘/logo-light.svg’, dark: ‘/logo-dark.svg’ }
-})
-```
-
-### Sidebar Navigation
-
-Update `astro.config.mjs` sidebar config for section grouping, translations, and ordering.
-
-### Styling
-
-Starlight uses CSS custom properties. Override in `src/styles/custom.css`:
-```css
-:root {
-  --sl-color-accent-light: #YOUR_COLOR;
-  --sl-color-accent-dark: #YOUR_COLOR;
-}
-```
-
-## 📖 Source Repository Structure
-
-### Bilingual Files
-```
-source-dir/
-├── foo.md          # English version
-└── foo.zh.md       # Chinese version
-```
-
-### Numbered Directories (auto-stripped)
-```
-a2a-docs/
-├── 1-getting-started/
-│   └── what-is-a2a.md        → getting-started/what-is-a2a.md
-├── 2-concepts/
-│   └── key-concepts.md       → concepts/key-concepts.md
-└── 3-reference/
-    └── specification.md      → reference/specification.md
-```
-
-## 🔍 Search & Indexing
-
-**Pagefind** automatically indexes all pages during build:
-- Full-text search available on every page
-- No external API calls
-- Works offline after first load
-
-Search is generated during `npm run build` → `pagefind/` directory.
-
-## 🐛 Troubleshooting
-
-### Dev Server Issues
-
-**Port already in use:**
-```bash
-npm run dev -- --port 3001  # Use different port
-```
-
-**Sync fails:**
-```bash
-# Check source paths are correct (parent directory)
-ls ../ERC-8004.md ../a2a-docs ../a2ui-docs
-```
-
-### Build Failures
-
-**YAML frontmatter errors:**
-- Titles with colons are auto-quoted: `title: "ERC-8004: Example"`
-- Run `npm run sync` to regenerate with fixes
-
-**Missing assets:**
-- Assets are only synced for files that were successfully processed
-- Check `public/assets/<section>/` exists after sync
-
-**File size limits:**
-- Cloudflare Pages: 25 MiB max per file
-- Sync script skips files >20 MiB
-- Videos are automatically excluded
-
-### Deployment Issues
-
-**Cannot connect to custom domain:**
-- Wait 5-10 minutes for DNS propagation
-- Verify zone/domain in Cloudflare dashboard
-- Check CNAME record is correctly configured
+| Metric | Value |
+|--------|-------|
+| Pages | 290 |
+| Languages | 2 (EN + ZH) |
+| Protocols | 6 |
+| File size | ~20 MiB |
+| Build time | ~6 seconds |
+| Search | Full-text via Pagefind |
 
 ## 🤝 Contributing
 
-### Updating Documentation
+**To update documentation:**
 
-1. Edit source files (parent directories: `ERC-8004.md`, `a2a-docs/`, etc.)
-2. Run `npm run sync` to update portal content
-3. Test locally: `npm run dev`
-4. Build & deploy: `npm run deploy`
+1. Edit source files in parent directory (`ERC-8004.md`, `a2a-docs/`, etc.)
+2. Run `npm run sync` to sync changes to portal
+3. Preview with `npm run dev`
+4. Deploy with `npm run deploy`
 
-### Local Development Workflow
+**To customize the portal:**
 
-```bash
-# 1. Make changes to source docs or portal config
-# 2. Auto-syncs on next command
-npm run dev
+Edit `astro.config.mjs` for:
+- Site title & description
+- Sidebar organization
+- Theme colors
+- Logo & branding
 
-# 3. Verify changes at localhost:3000
+## 🔗 Learn More
 
-# 4. Build & deploy
-npm run build
-npm run deploy
-```
-
-## 📊 Portal Statistics
-
-- **Pages**: 290
-- **Languages**: 2 (English + Chinese)
-- **Protocols**: 6
-- **Documentation Files**: 300+
-- **Build Size**: ~20 MiB (Cloudflare Pages optimized)
-- **Search Index**: Auto-generated by Pagefind
+- [Astro Docs](https://docs.astro.build)
+- [Starlight Docs](https://starlight.astro.build)
+- [Cloudflare Pages](https://pages.cloudflare.com)
 
 ## 📝 License
 
-Documentation content is sourced from respective protocol repositories. Portal infrastructure is MIT licensed.
-
-## 🔗 Resources
-
-- [Astro Documentation](https://docs.astro.build)
-- [Starlight Documentation](https://starlight.astro.build)
-- [Cloudflare Pages](https://pages.cloudflare.com)
-- [Pagefind Search](https://pagefind.app)
+Documentation from protocol repositories is under their respective licenses.
+Portal code is MIT licensed.
 
 ---
 
-**Built with ❤️ using Astro + Starlight**
+**Built with Astro 6 + Starlight 0.38** ⚡
